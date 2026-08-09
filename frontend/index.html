@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Titanic Survival Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="eyebrow">Machine Learning Demo</div>
+      <h1>Would you have survived the Titanic?</h1>
+      <p class="intro">
+        Built on real 1912 passenger data. Enter a hypothetical profile below
+        offered as a respectful, educational look at the statistics behind the
+        tragedy.
+      </p>
+
+      <form id="predictForm">
+        <div class="grid">
+          <div class="field">
+            <label for="pclass">Passenger class</label>
+            <select id="pclass" required>
+              <option value="1">1st: Luxury</option>
+              <option value="2">2nd:Standard</option>
+              <option value="3">3rd: Budget</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex" required>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input
+              type="number"
+              id="age"
+              min="0"
+              max="90"
+              placeholder="e.g. 28"
+              required
+            />
+            <span class="hint">0-90 years</span>
+          </div>
+
+          <div class="field">
+            <label for="fare">Fare paid (£)</label>
+            <input
+              type="number"
+              id="fare"
+              min="0"
+              max="600"
+              step="0.1"
+              placeholder="e.g. 15"
+              required
+            />
+            <span class="hint">1st: £30–85 | 2nd: £10–15 | 3rd: £7–9</span>
+          </div>
+
+          <div class="field">
+            <label for="sibsp">Siblings / spouse aboard</label>
+            <input
+              type="number"
+              id="sibsp"
+              min="0"
+              max="10"
+              value="0"
+              required
+            />
+            <span class="hint"
+              >Brothers, sisters, husband, or wife with you</span
+            >
+          </div>
+
+          <div class="field">
+            <label for="parch">Parents / children aboard</label>
+            <input
+              type="number"
+              id="parch"
+              min="0"
+              max="10"
+              value="0"
+              required
+            />
+            <span class="hint">Mother, father, or kids with you</span>
+          </div>
+
+          <div class="field full">
+            <label for="embarked">Port of embarkation</label>
+            <select id="embarked" required>
+              <option value="S">Southampton, England</option>
+              <option value="C">Cherbourg, France</option>
+              <option value="Q">Queenstown, Ireland</option>
+            </select>
+            <span class="hint"
+              >Where you boarded before the ship sailed to New York</span
+            >
+          </div>
+        </div>
+
+        <button type="submit">Predict my odds</button>
+      </form>
+
+      <div id="result" class="result hidden">
+        <div class="result-top">
+          <span id="resultLabel"></span>
+          <span id="resultPercent"></span>
+        </div>
+        <div class="gauge">
+          <div id="gaugeFill" class="gauge-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
